@@ -1,5 +1,7 @@
+
 import 'package:bloc/bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+
 import 'package:life_cycle/core/helper/app_constants.dart';
 
 part 'prayer_settings_state.dart';
@@ -43,7 +45,10 @@ class PrayerSettingsCubit extends Cubit<PrayerSettingsState> {
     return settings[key] ?? true;
   }
 
-  Future<void> togglePrayer(String key, bool value) async {
+  Future<void> togglePrayer(
+    String key,
+    bool value,
+  ) async {
     if (!_defaultSettings.containsKey(key)) return;
 
     await _settingsBox.put(key, value);

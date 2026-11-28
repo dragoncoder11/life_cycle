@@ -1,3 +1,4 @@
+
 part of 'prayer_settings_cubit.dart';
 
 abstract class PrayerSettingsState {}

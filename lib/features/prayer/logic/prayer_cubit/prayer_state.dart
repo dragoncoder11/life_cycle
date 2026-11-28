@@ -15,7 +15,7 @@ class PrayerFailure extends PrayerState {
 class PrayerLoaded extends PrayerState {
   final PrayerTimesModel prayerTimes;
   final String nextPrayer;
-  final DateTime nextPrayerTime;
+  final dynamic nextPrayerTime;
 
   Duration get remainingDuration {
     final difference = nextPrayerTime.difference(DateTime.now());

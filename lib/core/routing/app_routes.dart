@@ -122,22 +122,31 @@ class AppRoutes {
           ),
         );
 
-      case Routes.notificationsScreen:
-        return CustomPageRoute(builder: (_) => const NotificationsScreen());
       case Routes.appstartScreen:
-        return CustomPageRoute(
-          builder: (_) => MultiBlocProvider(
-            providers: [
-              BlocProvider(create: (_) => OnBoardingCubit()..checkOnBoarding()),
-              BlocProvider(create: (_) => ButtonNavBarCubit()),
-            ],
-            child: const AppStartScreen(),
-          ),
+        return MaterialPageRoute(
+          builder: (context) {
+            return MultiBlocProvider(
+              providers: [
+                BlocProvider(
+                  create: (context) {
+                    final cubit = OnBoardingCubit();
+
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      cubit.checkOnBoarding();
+                    });
+
+                    return cubit;
+                  },
+                ),
+                BlocProvider(create: (context) => ButtonNavBarCubit()),
+              ],
+              child: const AppStartScreen(),
+            );
+          },
         );
+
       case Routes.prayersScreen:
-        return CustomPageRoute(
-          builder: (_) => const PrayersScreen(),
-        );
+        return CustomPageRoute(builder: (_) => const PrayersScreen());
 
       default:
         return null;

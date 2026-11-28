@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:life_cycle/core/theme/app_colors.dart';
 import 'package:life_cycle/features/prayer/data/models/prayer_times_model.dart';
 import 'package:life_cycle/features/prayer/logic/prayer_cubit/prayer_cubit.dart';
@@ -46,11 +47,28 @@ class PrayerTimesTodayCard extends StatelessWidget {
               baseColor: Colors.grey,
               highlightColor: Colors.grey.shade500,
             ),
-            child: PrayerTimeCard(
-              isDark: isDark,
-              prayerTimes: dummyPrayerTimes,
-              state: dummyState,
-              isLoading: true,
+            child: Card(
+              elevation: 3,
+              child: Container(
+                height: 120.h,
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? AppColors.notificationCard
+                      : AppColors.whiteColor,
+                  border: Border.all(color: Colors.transparent, width: 1.5),
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: isDark
+                          ? AppColors.whiteColor.withValues(alpha: 0.08)
+                          : AppColors.blackColor.withValues(alpha: 0.08),
+                      blurRadius: 2,
+                      spreadRadius: 1,
+                      offset: const Offset(0, 0),
+                    ),
+                  ],
+                ),
+              ),
             ),
           );
         }

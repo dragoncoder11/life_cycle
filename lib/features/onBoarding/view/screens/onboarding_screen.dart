@@ -87,12 +87,15 @@ class OnBoardingScreen extends StatelessWidget {
                     top: 24.h,
                     right: 24.w,
                     child: GestureDetector(
-                      onTap: () {
-                        context.read<OnBoardingCubit>().completeOnBoarding();
-                        Navigator.pushReplacementNamed(
-                          context,
-                          Routes.buttonNavBarScreen,
-                        );
+                      onTap: () async {
+                        // context.read<OnBoardingCubit>().completeOnBoarding();
+                        // Navigator.pushReplacementNamed(
+                        //   context,
+                        //   Routes.buttonNavBarScreen,
+                        // );
+                        await context
+                            .read<OnBoardingCubit>()
+                            .completeOnBoarding();
                       },
                       child: Text(
                         'Skip',
@@ -132,15 +135,18 @@ class OnBoardingScreen extends StatelessWidget {
                       title: cubit.startIndex < onboardingData.length - 1
                           ? 'Next'
                           : 'Get Started',
-                      onTap: () {
+                      onTap: () async {
                         if (cubit.startIndex < onboardingData.length - 1) {
                           cubit.nextPage();
                         } else {
-                          context.read<OnBoardingCubit>().completeOnBoarding();
-                          Navigator.pushReplacementNamed(
-                            context,
-                            Routes.buttonNavBarScreen,
-                          );
+                          // context.read<OnBoardingCubit>().completeOnBoarding();
+                          // Navigator.pushReplacementNamed(
+                          //   context,
+                          //   Routes.buttonNavBarScreen,
+                          // );
+                          await context
+                              .read<OnBoardingCubit>()
+                              .completeOnBoarding();
                         }
                       },
                     ),

@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,21 +12,20 @@ import 'package:life_cycle/features/tasks/logic/get_tasks/tasks_cubit.dart';
 
 class TaskItem extends StatelessWidget {
   const TaskItem({super.key, required this.taskModel});
+
   final TaskModel taskModel;
+
   @override
   Widget build(BuildContext context) {
-    var cubit = context.read<TasksCubit>();
-    bool isSelected = cubit.isTaskSelected(taskModel);
+    final cubit = context.read<TasksCubit>();
+    final isSelected = cubit.isTaskSelected(taskModel);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    //final startTime = DateFormat('hh:mm a', 'en').format(taskModel.endTime);
 
     final endTime = DateFormat('hh:mm a', 'en').format(taskModel.endTime!);
-
     final dayName = DateFormat('EEE', 'en').format(taskModel.endTime!);
-
     final dayNumber = DateFormat('dd', 'en').format(taskModel.endTime!);
-
     final monthName = DateFormat('MMM', 'en').format(taskModel.endTime!);
+
     return GestureDetector(
       onLongPress: () {
         cubit.toggleTaskSelection(taskModel);
@@ -42,20 +42,26 @@ class TaskItem extends StatelessWidget {
         }
       },
       child: Padding(
-        padding: const EdgeInsets.only( top: 8.0, ),
+        padding: const EdgeInsets.only(top: 8),
         child: Card(
           elevation: 3,
           child: Container(
             decoration: BoxDecoration(
-             color: isSelected
-                        ? Colors.red.withOpacity(0.15)
-                        :isDark?AppColors.notificationCard: AppColors.whiteColor,
-                    border:Border.all( color: isSelected ? Colors.red : Colors.transparent,
-                      width: 1.5,),
+              color: isSelected
+                  ? Colors.red.withOpacity(0.15)
+                  : isDark
+                      ? AppColors.notificationCard
+                      : AppColors.whiteColor,
+              border: Border.all(
+                color: isSelected ? Colors.red : Colors.transparent,
+                width: 1.5,
+              ),
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color:isDark?AppColors.whiteColor.withValues(alpha: 0.08): AppColors.blackColor.withValues(alpha: 0.08),
+                  color: isDark
+                      ? AppColors.whiteColor.withValues(alpha: 0.08)
+                      : AppColors.blackColor.withValues(alpha: 0.08),
                   blurRadius: 2,
                   spreadRadius: 1,
                   offset: const Offset(0, 0),
@@ -65,12 +71,12 @@ class TaskItem extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: Row(
                       children: [
+                        // Circle + Check Icon
                         Container(
                           height: 30,
                           width: 30,
@@ -80,32 +86,57 @@ class TaskItem extends StatelessWidget {
                               color: AppColors.kPrimaryColor,
                               width: 2,
                             ),
+                            color: isSelected
+                                ? AppColors.kPrimaryColor
+                                : Colors.transparent,
                           ),
+                          child: isSelected
+                              ? const Icon(
+                                  Icons.check,
+                                  color: Colors.white,
+                                  size: 20,
+                                )
+                              : null,
                         ),
+
                         horizontalSpace(8),
+
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 taskModel.title!,
-                          style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 18.sp),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(fontSize: 18.sp),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
+
                               verticalSpace(8),
+
                               Row(
                                 children: [
-                                  const Icon(Icons.date_range, size: 16),
+                                  const Icon(
+                                    Icons.date_range,
+                                    size: 16,
+                                  ),
                                   horizontalSpace(4),
+
                                   Expanded(
                                     child: Text(
                                       endTime,
-                                      style:Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 11.sp),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(fontSize: 11.sp),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
+
                                   Text.rich(
                                     TextSpan(
                                       children: [
@@ -139,12 +170,6 @@ class TaskItem extends StatelessWidget {
                             ],
                           ),
                         ),
-                        if (isSelected)
-                          const Icon(
-                            Icons.check_circle,
-                            color: Colors.red,
-                            size: 24,
-                          ),
                       ],
                     ),
                   ),

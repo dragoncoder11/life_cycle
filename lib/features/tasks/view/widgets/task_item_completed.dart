@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,21 +10,20 @@ import 'package:life_cycle/features/tasks/logic/get_tasks/tasks_cubit.dart';
 
 class TaskItemCompleted extends StatelessWidget {
   const TaskItemCompleted({super.key, required this.taskModel});
+
   final TaskModel taskModel;
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    var cubit = context.read<TasksCubit>();
-    bool isSelected = cubit.isTaskSelected(taskModel);
-    //final startTime = DateFormat('hh:mm a', 'en').format(taskModel.endTime);
+    final cubit = context.read<TasksCubit>();
+    final isSelected = cubit.isTaskSelected(taskModel);
 
     final endTime = DateFormat('hh:mm a', 'en').format(taskModel.endTime!);
-
     final dayName = DateFormat('EEE', 'en').format(taskModel.endTime!);
-
     final dayNumber = DateFormat('dd', 'en').format(taskModel.endTime!);
-
     final monthName = DateFormat('MMM', 'en').format(taskModel.endTime!);
+
     return GestureDetector(
       onLongPress: () {
         cubit.toggleTaskSelection(taskModel);
@@ -31,12 +31,10 @@ class TaskItemCompleted extends StatelessWidget {
       onTap: () {
         if (cubit.isSelectionMode) {
           cubit.toggleTaskSelection(taskModel);
-        } else {
-          // Handle tap when not in selection mode
         }
       },
       child: Padding(
-        padding: const EdgeInsets.only(top: 8.0),
+        padding: const EdgeInsets.only(top: 8),
         child: Card(
           elevation: 3,
           child: Container(
@@ -61,12 +59,12 @@ class TaskItemCompleted extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: Row(
                       children: [
+                        // Circle + Check Icon
                         Container(
                           height: 30,
                           width: 30,
@@ -76,51 +74,84 @@ class TaskItemCompleted extends StatelessWidget {
                               color: AppColors.blackColor,
                               width: 2,
                             ),
+                            color: isSelected
+                                ? AppColors.blackColor
+                                : Colors.transparent,
                           ),
+                          child: isSelected
+                              ? const Icon(
+                                  Icons.check,
+                                  color: Colors.white,
+                                  size: 20,
+                                )
+                              : null,
                         ),
+
                         horizontalSpace(8),
+
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 taskModel.title!,
-                          style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 18.sp),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(fontSize: 18.sp),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
+
                               verticalSpace(8),
+
                               Row(
                                 children: [
-                                   Icon(
+                                  Icon(
                                     Icons.date_range,
                                     size: 16,
-                                    color:isDark?AppColors.whiteColor: AppColors.blackColor,
+                                    color: isDark
+                                        ? AppColors.whiteColor
+                                        : AppColors.blackColor,
                                   ),
+
                                   horizontalSpace(4),
 
                                   Expanded(
                                     child: Text(
                                       endTime,
-                                      style:Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 11.sp),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(fontSize: 11.sp),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
+
                                   Text.rich(
                                     TextSpan(
                                       children: [
                                         TextSpan(
                                           text: '$dayName ',
-                                          style:Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 11.sp),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(fontSize: 11.sp),
                                         ),
                                         TextSpan(
                                           text: '$dayNumber ',
-                                          style:Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 11.sp),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(fontSize: 11.sp),
                                         ),
                                         TextSpan(
                                           text: monthName,
-                                          style:Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 11.sp),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium
+                                              ?.copyWith(fontSize: 11.sp),
                                         ),
                                       ],
                                     ),
@@ -131,12 +162,6 @@ class TaskItemCompleted extends StatelessWidget {
                             ],
                           ),
                         ),
-                        if (isSelected)
-                          const Icon(
-                            Icons.check_circle,
-                            color: Colors.red,
-                            size: 24,
-                          ),
                       ],
                     ),
                   ),

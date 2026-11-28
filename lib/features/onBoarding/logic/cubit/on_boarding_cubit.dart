@@ -13,13 +13,9 @@ class OnBoardingCubit extends Cubit<OnBoardingState> {
 
   bool isCompleted = false;
 
-  PageController pageController = PageController();
-
- // final Cache cache = Cache();
+  final PageController pageController = PageController();
 
   Future<void> checkOnBoarding() async {
-  //  await cache.cacheInitialization();
-
     isCompleted = Cache.instance.getData('isCompleted') ?? false;
 
     emit(CheckOnBoardingCompleted());

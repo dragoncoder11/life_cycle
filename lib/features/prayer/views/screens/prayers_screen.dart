@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:life_cycle/core/helper/spacing.dart';
 import 'package:life_cycle/core/theme/app_colors.dart';
 import 'package:life_cycle/core/theme/status_bar_mode.dart';
-import 'package:life_cycle/features/prayer/data/services/adhan_service.dart';
 import 'package:life_cycle/features/prayer/logic/prayer_cubit/prayer_cubit.dart';
 import 'package:life_cycle/features/prayer/logic/prayer_settings_cubit/prayer_settings_cubit.dart';
 
